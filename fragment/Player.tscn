@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dm5nrhftsq317"]
+
+[ext_resource type="Script" uid="uid://vvu3s7862haj" path="res://Player.cs" id="1_xhfnw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kpjcp"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kne1u"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_xhfnw"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1211390003 node_paths=PackedStringArray("PlayerModel")]
+script = ExtResource("1_xhfnw")
+PlayerModel = NodePath("MeshInstance3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1906269855]
+shape = SubResource("CapsuleShape3D_kpjcp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2110825446]
+mesh = SubResource("CapsuleMesh_kne1u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1301891201]
+transform = Transform3D(0.59, 0, 0, 0, -4.371139e-08, 0.1812681, 0, -1, -7.9234805e-09, 0, 0, -0.6440278)
+mesh = SubResource("PrismMesh_xhfnw")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=333453825]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 0, 0)
+spring_length = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1648761961]

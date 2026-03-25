@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://crgortla1vqak"]
+
+[ext_resource type="Script" uid="uid://cdgxpmuswgk5a" path="res://TestLevel.cs" id="1_2xot7"]
+[ext_resource type="PackedScene" uid="uid://dgdq5pvfgc32q" path="res://overworld.tscn" id="3_2xot7"]
+[ext_resource type="PackedScene" uid="uid://dj6334digoy4s" path="res://BattleScene.tscn" id="4_waekl"]
+
+[sub_resource type="Animation" id="Animation_mvtj7"]
+resource_name = "Fade_from_black"
+length = 0.56666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2xot7"]
+resource_name = "Fade_to_black"
+length = 0.53333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_waekl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mvtj7"]
+_data = {
+&"Fade_from_black": SubResource("Animation_mvtj7"),
+&"Fade_to_black": SubResource("Animation_2xot7"),
+&"RESET": SubResource("Animation_waekl")
+}
+
+[node name="TestLevel" type="Node3D" unique_id=1176230648 node_paths=PackedStringArray("OverworldViewport", "BattleViewport", "OverworldRoot", "BattleRoot", "BattleTransition")]
+script = ExtResource("1_2xot7")
+OverworldViewport = NodePath("SubViewportContainer")
+BattleViewport = NodePath("SubViewportContainer2")
+OverworldRoot = NodePath("SubViewportContainer/SubViewport/Overworld")
+BattleRoot = NodePath("SubViewportContainer2/SubViewport/Node3D")
+BattleTransition = NodePath("ColorRect/AnimationPlayer")
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="." unique_id=1263426327]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer2" unique_id=1038525863]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Node3D" parent="SubViewportContainer2/SubViewport" unique_id=2029489078 instance=ExtResource("4_waekl")]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=668998958]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1620849390]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Overworld" parent="SubViewportContainer/SubViewport" unique_id=1762624594 instance=ExtResource("3_2xot7")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1169627772]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=860774939]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_mvtj7")

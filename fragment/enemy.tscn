@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c24sn7js60gnr"]
+
+[ext_resource type="Script" uid="uid://1fesg2b6ogb5" path="res://OverworldEnemy.cs" id="1_7k104"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5xcxp"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_87uyu"]
+
+[node name="Enemy" type="Area3D" unique_id=98468491]
+script = ExtResource("1_7k104")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1238746037]
+process_mode = 1
+shape = SubResource("BoxShape3D_5xcxp")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2017882486]
+mesh = SubResource("BoxMesh_87uyu")

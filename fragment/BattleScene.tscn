@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dj6334digoy4s"]
+
+[ext_resource type="Script" uid="uid://cqh2dfetvdk6k" path="res://BattleScene.cs" id="1_b278l"]
+[ext_resource type="Texture2D" uid="uid://b7fmm8yetdtty" path="res://Prototype_Grid_Gray_01-512x512.png" id="1_ttbo7"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_b278l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hvnqj"]
+albedo_texture = ExtResource("1_ttbo7")
+uv1_scale = Vector3(50, 50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_musxc"]
+size = Vector3(2.0001526, 0.49682617, 2.0005493)
+
+[sub_resource type="BoxMesh" id="BoxMesh_teshm"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7pwqm"]
+
+[node name="BattleScene" type="Node3D" unique_id=2029489078]
+script = ExtResource("1_b278l")
+
+[node name="Label" type="Label" parent="." unique_id=63821651]
+offset_left = 257.0
+offset_right = 866.0
+offset_bottom = 144.0
+theme_override_font_sizes/font_size = 96
+text = "Battle Scene"
+
+[node name="Button" type="Button" parent="Label" unique_id=589565911]
+z_index = 50
+layout_mode = 0
+offset_left = 661.0
+offset_top = 527.0
+offset_right = 863.0
+offset_bottom = 627.0
+theme_override_font_sizes/font_size = 60
+text = "Run
+"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1072595131]
+transform = Transform3D(35.35534, 0, 35.35534, 0, 50, 0, -35.35534, 0, 35.35534, 0, 0, 0)
+mesh = SubResource("PlaneMesh_b278l")
+surface_material_override/0 = SubResource("StandardMaterial3D_hvnqj")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1826130342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5258789e-05, -0.2515869, -0.0030822754)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1366484061]
+shape = SubResource("BoxShape3D_musxc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MeshInstance3D" unique_id=517037326]
+transform = Transform3D(0.66423947, 0.35946858, -0.6554146, 0, 0.8767855, 0.48088166, 0.74751985, -0.31942058, 0.58239555, 0, 0, 0)
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1721242652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.794148, 1.1838737, -10.057241)
+mesh = SubResource("BoxMesh_teshm")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=109385987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7054915, 1.0201907, -8.856172)
+mesh = SubResource("BoxMesh_teshm")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=277793332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89088774, -0.75860786)
+mesh = SubResource("CapsuleMesh_7pwqm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=137253780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4993067, -11.055329)
+mesh = SubResource("BoxMesh_teshm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1236780284]
+transform = Transform3D(0.9000299, 0, 0.43582812, 0, 1, 0, -0.43582812, 0, 0.9000299, 1.6977062, 2.7394629, 2.4930124)
+
+[connection signal="pressed" from="Label/Button" to="." method="Flee"]
