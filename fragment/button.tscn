@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c4jtglbjogkmy"]
+
+[ext_resource type="Texture2D" uid="uid://bd8khoa2g21dr" path="res://icon.svg" id="1_r04n3"]
+
+[node name="Button" type="Control" unique_id=1152559463]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=806789587]
+layout_mode = 0
+offset_right = 512.0
+offset_bottom = 512.0
+texture = ExtResource("1_r04n3")
+stretch_mode = 6

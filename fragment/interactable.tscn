@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cis7wxheqvujd"]
+
+[ext_resource type="Script" uid="uid://ba2k5qgsh1oa4" path="res://Interactable.cs" id="1_jcy0q"]
+[ext_resource type="PackedScene" uid="uid://c4jtglbjogkmy" path="res://button.tscn" id="2_0k2he"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_surkw"]
+radius = 4.374775
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jcy0q"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0k2he"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_surkw"]
+resource_local_to_scene = true
+cull_mode = 2
+no_depth_test = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_0k2he")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jcy0q"]
+size = Vector3(2, 0.2, 2)
+
+[node name="Interactable" type="Node3D" unique_id=922344029 node_paths=PackedStringArray("_interactionPromptArea", "_interactionPoint", "_buttonArea")]
+script = ExtResource("1_jcy0q")
+_interactionPromptArea = NodePath("Interaction Area")
+_interactionPoint = NodePath("Interaction Area/MeshInstance3D")
+_buttonArea = NodePath("Interaction Area/MeshInstance3D/Button Area")
+
+[node name="Interaction Area" type="Area3D" parent="." unique_id=755014194]
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction Area" unique_id=644110092]
+shape = SubResource("SphereShape3D_surkw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interaction Area" unique_id=743248251]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0)
+mesh = SubResource("PlaneMesh_jcy0q")
+surface_material_override/0 = SubResource("StandardMaterial3D_surkw")
+
+[node name="Button Area" type="Area3D" parent="Interaction Area/MeshInstance3D" unique_id=1546678195]
+collision_layer = 16384
+collision_mask = 16384
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction Area/MeshInstance3D/Button Area" unique_id=631849503]
+shape = SubResource("BoxShape3D_jcy0q")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=861021769]
+
+[node name="Button" parent="SubViewport" unique_id=1152559463 instance=ExtResource("2_0k2he")]

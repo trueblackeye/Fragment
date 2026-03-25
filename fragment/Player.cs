@@ -14,10 +14,12 @@ public partial class Player : CharacterBody3D
     public float JumpVelocity = 4.5f;
     Vector3 LastVelocity = new Vector3(1, 0, 0);
     float rotationSpeed = 10f;
-    [Export] public Node3D PlayerModel;
+    [Export] public MeshInstance3D PlayerModel;
     [Export] bool _DebugEnabled = false;
     [Export] public float _MaxDistance = 10f;
     [Export] public float _MinDistance = 0.5f;
+    private Area3D _hoveredArea = null;
+    private StandardMaterial3D _debugPlayerMaterial;
     public override void _Ready()
     {
         if (PlayerModel == null)
@@ -44,6 +46,60 @@ public partial class Player : CharacterBody3D
             spawnPosition.Y = 0.01f;
             maxSphere.GlobalPosition = spawnPosition; // Slightly above ground to prevent z-fighting
             minSphere.GlobalPosition = spawnPosition; // Slightly above ground to prevent z-fighting
+
+        }
+        StandardMaterial3D testMat = PlayerModel.GetActiveMaterial(0) as StandardMaterial3D;
+        if (testMat != null)
+        {
+            testMat.AlbedoColor = new Color(0, 0, 1); // Start as blue (far)
+            _debugPlayerMaterial = testMat;
+        }
+        else
+        {
+            GD.PrintErr("PlayerModel material is not a StandardMaterial3D or is null!");
+        }
+
+    }
+    public override void _Process(double delta)
+    {
+        if (Input.IsActionPressed("click_screen") && !Input.IsActionJustPressed("click_screen"))
+            return; // Don't do hover checks if we're clicking, to prevent interference with clicking on UI or interactables
+        var camera = GetViewport().GetCamera3D();
+        var mousePos = GetViewport().GetMousePosition();
+
+        var rayOrigin = camera.ProjectRayOrigin(mousePos);
+        var rayEnd = rayOrigin + camera.ProjectRayNormal(mousePos) * 1000f;
+
+        var spaceState = GetWorld3D().DirectSpaceState;
+
+        var query = PhysicsRayQueryParameters3D.Create(rayOrigin, rayEnd);
+        query.CollisionMask = 1 << 14;
+        query.CollideWithAreas = true;   // hit Area3D nodes
+        query.CollideWithBodies = false;
+        var result = spaceState.IntersectRay(query);
+        if (result.Count > 0 && result["collider"].As<Area3D>() is Area3D area)
+        {
+            if (_hoveredArea != area)
+            {
+                if (area.GetOwner<Interactable>().IsCurrentlyInteractable() == false)
+                {
+                    _hoveredArea?.GetOwner<Interactable>().OnUnhovered(); // leaving old
+                    _hoveredArea = null;
+                }
+                _hoveredArea?.GetOwner<Interactable>().OnUnhovered(); // leaving old
+                _hoveredArea = area;
+                _hoveredArea.GetOwner<Interactable>().OnHovered(); // entering new
+            }
+        }
+        else if (_hoveredArea != null)
+        {
+            _hoveredArea.GetOwner<Interactable>().OnUnhovered();
+            _hoveredArea = null;
+        }
+        bool clicked = Input.IsActionJustPressed("click_screen");
+        if (clicked)
+        {
+            _hoveredArea?.GetOwner<Interactable>().OnClicked();
         }
     }
     public override void _PhysicsProcess(double delta)
@@ -56,6 +112,8 @@ public partial class Player : CharacterBody3D
             velocity += GetGravity() * (float)delta;
         }
         Vector2 inputDir = Input.GetVector("move_left", "move_right", "move_forward", "move_backward");
+        if (_hoveredArea != null)
+            return;
         bool clicked = Input.IsActionPressed("click_screen");
         if (clicked)
         {
@@ -63,7 +121,7 @@ public partial class Player : CharacterBody3D
             Vector3? clickedPosition = RayCast();
             if (clickedPosition != null)
             {
-                if (_DebugEnabled)//debug draw raycast hit position, dont want to delete but want to keep code for testing raycasts in the future
+                if (_DebugEnabled)//debug draw raycast hit position
                 {
                     var sphere = new MeshInstance3D();
                     sphere.Mesh = new SphereMesh { Radius = 0.1f, Height = 0.2f };
@@ -86,6 +144,12 @@ public partial class Player : CharacterBody3D
                     return; // Too close, don't move
                 }
                 float t = Mathf.Min(Mathf.InverseLerp(_MinDistance, _MaxDistance, distance), 1.0f);
+                if (true)
+                {
+                    float red = Mathf.Clamp(1f - (t - 0.5f) * 2f, 0f, 1f);
+                    float green = Mathf.Clamp(t * 2f, 0f, 1f);
+                    _debugPlayerMaterial.AlbedoColor = new Color(red, green, 0); // Change player color based on distance to target (red = close, green = far)
+                }
                 GD.Print($"Clicked position: {clickedPosition.Value}, Distance: {distance}, Speed factor (t): {t}");
                 float speed = Mathf.Lerp(_MinSpeed, _MaxSpeed, t);
                 direction = direction.Normalized() * speed;
