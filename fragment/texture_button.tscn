@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://btlq58rfgmlp1"]
+
+[ext_resource type="Shader" uid="uid://boc7mk36lbn2t" path="res://SpeechBackground.gdshader" id="1_7ldrl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ldrl"]
+shader = ExtResource("1_7ldrl")
+shader_parameter/offset_tl = Vector2(0.1, 0)
+shader_parameter/offset_tr = Vector2(0, 0)
+shader_parameter/offset_bl = Vector2(0, 0)
+shader_parameter/offset_br = Vector2(-0.1, 0)
+shader_parameter/stretch = false
+shader_parameter/fill_color = Color(1, 1, 1, 1)
+shader_parameter/edge_smoothness = 0.002
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_whc82"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0ycu"]
+bg_color = Color(0.4390491, 0.43904912, 0.43904912, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s68r6"]
+bg_color = Color(0.7079665, 0.7079665, 0.7079664, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i1f8f"]
+bg_color = Color(0.41215244, 0.4121525, 0.41215235, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ww0b"]
+bg_color = Color(0.74978, 0.74978, 0.7497799, 1)
+
+[node name="Button" type="Button" unique_id=916817854]
+material = SubResource("ShaderMaterial_7ldrl")
+offset_right = 50.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_whc82")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_k0ycu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s68r6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_i1f8f")
+theme_override_styles/focus = SubResource("StyleBoxFlat_8ww0b")

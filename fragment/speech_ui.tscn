@@ -1,0 +1,251 @@
+[gd_scene format=3 uid="uid://dp0dmeiytmyly"]
+
+[ext_resource type="Shader" uid="uid://bkpwmi4kbti7w" path="res://CharBubble.gdshader" id="1_vjkv8"]
+[ext_resource type="Texture2D" uid="uid://bd8khoa2g21dr" path="res://icon.svg" id="2_j26k4"]
+[ext_resource type="Texture2D" uid="uid://oimt178lmqq2" path="res://Textures/SpiderGirl.png" id="3_fpufk"]
+[ext_resource type="Shader" uid="uid://boc7mk36lbn2t" path="res://SpeechBackground.gdshader" id="3_j75lj"]
+[ext_resource type="PackedScene" uid="uid://btlq58rfgmlp1" path="res://texture_button.tscn" id="5_5wskg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5wskg"]
+shader = ExtResource("3_j75lj")
+shader_parameter/offset_tl = Vector2(0, 0)
+shader_parameter/offset_tr = Vector2(-0.05, 0)
+shader_parameter/offset_bl = Vector2(0, 0)
+shader_parameter/offset_br = Vector2(0, 0)
+shader_parameter/stretch = false
+shader_parameter/fill_color = Color(1, 1, 1, 1)
+shader_parameter/edge_smoothness = 0.002
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j75lj"]
+shader = ExtResource("3_j75lj")
+shader_parameter/offset_tl = Vector2(0.05, 0)
+shader_parameter/offset_tr = Vector2(0, 0)
+shader_parameter/offset_bl = Vector2(0, 0)
+shader_parameter/offset_br = Vector2(0, 0)
+shader_parameter/stretch = false
+shader_parameter/fill_color = Color(1, 1, 1, 1)
+shader_parameter/edge_smoothness = 0.002
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0vev0"]
+shader = ExtResource("1_vjkv8")
+shader_parameter/albedo_texture = ExtResource("2_j26k4")
+shader_parameter/offset = Vector2(0.2, 0.2)
+shader_parameter/tint = Vector3(1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vjkv8"]
+shader = ExtResource("1_vjkv8")
+shader_parameter/albedo_texture = ExtResource("3_fpufk")
+shader_parameter/offset = Vector2(-0.2, -0.2)
+shader_parameter/tint = Vector3(1, 1, 1)
+
+[sub_resource type="Shader" id="Shader_5wskg"]
+code = "shader_type canvas_item;
+
+// Offsets per corner in UV space (0.0 = no change, 0.1 = shift 10% of texture size)
+uniform vec2 offset_tl = vec2(0.0, 0.0); // Top-Left
+uniform vec2 offset_tr = vec2(0.0, 0.0); // Top-Right
+uniform vec2 offset_bl = vec2(0.0, 0.0); // Bottom-Left
+uniform vec2 offset_br = vec2(0.0, 0.0); // Bottom-Right
+uniform bool stretch=false;
+uniform vec4 fill_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float edge_smoothness = 0.005; // Soften edges (0 = hard, 0.01 = soft)
+uniform sampler2D albedo_texture : source_color;
+// Signed distance from point p to the LEFT side of edge a->b
+float edge_signed(vec2 p, vec2 a, vec2 b) {
+    vec2 ab = b - a;
+    vec2 ap = p - a;
+    return (ab.x * ap.y - ab.y * ap.x) / length(ab);
+}
+
+void fragment() {
+    vec2 uv = UV;
+
+    // Build the 4 corners from base positions + offsets
+    vec2 tl = vec2(0.0, 0.0) + offset_tl;
+    vec2 tr = vec2(1.0, 0.0) + offset_tr;
+    vec2 br = vec2(1.0, 1.0) + offset_br;
+    vec2 bl = vec2(0.0, 1.0) + offset_bl;
+
+    // Signed distance to each edge (clockwise winding: inside = positive)
+    float d0 = edge_signed(uv, tl, tr); // Top edge
+    float d1 = edge_signed(uv, tr, br); // Right edge
+    float d2 = edge_signed(uv, br, bl); // Bottom edge
+    float d3 = edge_signed(uv, bl, tl); // Left edge
+
+    // Minimum distance to any edge (how \"inside\" we are)
+    float inside = min(min(d0, d1), min(d2, d3));
+
+    // Smooth the boundary
+    float alpha = smoothstep(-edge_smoothness, edge_smoothness, inside);
+
+	vec4 tex = texture(albedo_texture, UV);
+    COLOR = vec4(tex.rgb*COLOR.rgb,alpha);
+    
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c2sku"]
+shader = SubResource("Shader_5wskg")
+shader_parameter/offset_tl = Vector2(0.1, 0)
+shader_parameter/offset_tr = Vector2(0, 0)
+shader_parameter/offset_bl = Vector2(0, 0)
+shader_parameter/offset_br = Vector2(-0.1, 0)
+shader_parameter/stretch = false
+shader_parameter/fill_color = Color(1, 1, 1, 1)
+shader_parameter/edge_smoothness = 0.002
+shader_parameter/albedo_texture = ExtResource("3_fpufk")
+
+[sub_resource type="Shader" id="Shader_4hqef"]
+code = "shader_type canvas_item;
+
+// Offsets per corner in UV space (0.0 = no change, 0.1 = shift 10% of texture size)
+uniform vec2 offset_tl = vec2(0.0, 0.0); // Top-Left
+uniform vec2 offset_tr = vec2(0.0, 0.0); // Top-Right
+uniform vec2 offset_bl = vec2(0.0, 0.0); // Bottom-Left
+uniform vec2 offset_br = vec2(0.0, 0.0); // Bottom-Right
+uniform bool stretch=false;
+uniform vec4 fill_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float edge_smoothness = 0.005; // Soften edges (0 = hard, 0.01 = soft)
+uniform sampler2D albedo_texture : source_color;
+// Signed distance from point p to the LEFT side of edge a->b
+float edge_signed(vec2 p, vec2 a, vec2 b) {
+    vec2 ab = b - a;
+    vec2 ap = p - a;
+    return (ab.x * ap.y - ab.y * ap.x) / length(ab);
+}
+
+void fragment() {
+    vec2 uv = UV;
+
+    // Build the 4 corners from base positions + offsets
+    vec2 tl = vec2(0.0, 0.0) + offset_tl;
+    vec2 tr = vec2(1.0, 0.0) + offset_tr;
+    vec2 br = vec2(1.0, 1.0) + offset_br;
+    vec2 bl = vec2(0.0, 1.0) + offset_bl;
+
+    // Signed distance to each edge (clockwise winding: inside = positive)
+    float d0 = edge_signed(uv, tl, tr); // Top edge
+    float d1 = edge_signed(uv, tr, br); // Right edge
+    float d2 = edge_signed(uv, br, bl); // Bottom edge
+    float d3 = edge_signed(uv, bl, tl); // Left edge
+
+    // Minimum distance to any edge (how \"inside\" we are)
+    float inside = min(min(d0, d1), min(d2, d3));
+
+    // Smooth the boundary
+    float alpha = smoothstep(-edge_smoothness, edge_smoothness, inside);
+
+	vec4 tex = texture(albedo_texture, UV);
+    COLOR = vec4(tex.rgb*COLOR.rgb,alpha);
+    
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ydrtw"]
+shader = SubResource("Shader_4hqef")
+shader_parameter/offset_tl = Vector2(0.1, 0)
+shader_parameter/offset_tr = Vector2(0, 0)
+shader_parameter/offset_bl = Vector2(0, 0)
+shader_parameter/offset_br = Vector2(-0.1, 0)
+shader_parameter/stretch = false
+shader_parameter/fill_color = Color(1, 1, 1, 1)
+shader_parameter/edge_smoothness = 0.002
+shader_parameter/albedo_texture = ExtResource("2_j26k4")
+
+[node name="SpeechUI" type="Control" unique_id=1800751665]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1431820629]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.29803923)
+
+[node name="SpeachBoxOutline" type="ColorRect" parent="." unique_id=1447888906]
+material = SubResource("ShaderMaterial_5wskg")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1152.0
+offset_bottom = 194.0
+grow_horizontal = 0
+
+[node name="SpeachBoxOutline2" type="ColorRect" parent="." unique_id=1962081369]
+material = SubResource("ShaderMaterial_j75lj")
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -194.0
+offset_right = 1152.0
+grow_vertical = 0
+
+[node name="Label2" type="Label" parent="." unique_id=124206631]
+layout_mode = 0
+offset_left = 365.0
+offset_right = 1095.0
+offset_bottom = 194.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum"
+autowrap_mode = 3
+
+[node name="Label" type="Label" parent="." unique_id=1599668744]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 455.0
+offset_right = 793.0
+offset_bottom = 649.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum"
+autowrap_mode = 3
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=577194360]
+material = SubResource("ShaderMaterial_0vev0")
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 360.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1517088675]
+material = SubResource("ShaderMaterial_vjkv8")
+layout_mode = 0
+offset_left = 791.0
+offset_top = 287.0
+offset_right = 1151.0
+offset_bottom = 647.0
+
+[node name="Button4" parent="." unique_id=56452770 instance=ExtResource("5_5wskg")]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 399.0
+offset_right = 595.0
+offset_bottom = 449.0
+
+[node name="Button6" parent="." unique_id=1156998410 instance=ExtResource("5_5wskg")]
+material = SubResource("ShaderMaterial_c2sku")
+layout_mode = 0
+offset_left = 607.0
+offset_top = 399.0
+offset_right = 657.0
+offset_bottom = 449.0
+
+[node name="Button5" parent="." unique_id=841882180 instance=ExtResource("5_5wskg")]
+material = SubResource("ShaderMaterial_ydrtw")
+layout_mode = 0
+offset_left = 667.0
+offset_top = 401.0
+offset_right = 717.0
+offset_bottom = 451.0
+
+[node name="Button3" parent="." unique_id=916817854 instance=ExtResource("5_5wskg")]
+layout_mode = 0
+offset_left = 725.0
+offset_top = 401.0
+offset_right = 775.0
+offset_bottom = 451.0
