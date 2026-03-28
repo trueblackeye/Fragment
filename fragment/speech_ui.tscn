@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://oimt178lmqq2" path="res://Textures/SpiderGirl.png" id="3_fpufk"]
 [ext_resource type="Shader" uid="uid://boc7mk36lbn2t" path="res://SpeechBackground.gdshader" id="3_j75lj"]
 [ext_resource type="PackedScene" uid="uid://btlq58rfgmlp1" path="res://texture_button.tscn" id="5_5wskg"]
+[ext_resource type="PackedScene" uid="uid://bv42g323prh5f" path="res://addons/YarnSpinner-Godot/Scenes/DefaultDialogueSystem.tscn" id="6_j75lj"]
+[ext_resource type="Script" uid="uid://d38ope4f45irq" path="res://OnFinishManager.cs" id="7_c2sku"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5wskg"]
 shader = ExtResource("3_j75lj")
@@ -150,6 +152,19 @@ shader_parameter/fill_color = Color(1, 1, 1, 1)
 shader_parameter/edge_smoothness = 0.002
 shader_parameter/albedo_texture = ExtResource("2_j26k4")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4hqef"]
+shader = ExtResource("3_j75lj")
+shader_parameter/offset_tl = Vector2(0.1, 0)
+shader_parameter/offset_tr = Vector2(0, 0)
+shader_parameter/offset_bl = Vector2(0, 0)
+shader_parameter/offset_br = Vector2(-0.1, 0)
+shader_parameter/stretch = false
+shader_parameter/fill_color = Color(1, 1, 1, 1)
+shader_parameter/edge_smoothness = 0.005
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydrtw"]
+bg_color = Color(0.6872149, 0.68721503, 0.68721485, 1)
+
 [node name="SpeechUI" type="Control" unique_id=1800751665]
 layout_mode = 3
 anchors_preset = 15
@@ -178,6 +193,7 @@ offset_bottom = 194.0
 grow_horizontal = 0
 
 [node name="SpeachBoxOutline2" type="ColorRect" parent="." unique_id=1962081369]
+visible = false
 material = SubResource("ShaderMaterial_j75lj")
 layout_mode = 1
 anchors_preset = 2
@@ -188,6 +204,7 @@ offset_right = 1152.0
 grow_vertical = 0
 
 [node name="Label2" type="Label" parent="." unique_id=124206631]
+visible = false
 layout_mode = 0
 offset_left = 365.0
 offset_right = 1095.0
@@ -197,6 +214,7 @@ text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod 
 autowrap_mode = 3
 
 [node name="Label" type="Label" parent="." unique_id=1599668744]
+visible = false
 layout_mode = 0
 offset_left = 59.0
 offset_top = 455.0
@@ -213,6 +231,7 @@ offset_right = 360.0
 offset_bottom = 360.0
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=1517088675]
+visible = false
 material = SubResource("ShaderMaterial_vjkv8")
 layout_mode = 0
 offset_left = 791.0
@@ -221,6 +240,7 @@ offset_right = 1151.0
 offset_bottom = 647.0
 
 [node name="Button4" parent="." unique_id=56452770 instance=ExtResource("5_5wskg")]
+visible = false
 layout_mode = 0
 offset_left = 545.0
 offset_top = 399.0
@@ -228,6 +248,7 @@ offset_right = 595.0
 offset_bottom = 449.0
 
 [node name="Button6" parent="." unique_id=1156998410 instance=ExtResource("5_5wskg")]
+visible = false
 material = SubResource("ShaderMaterial_c2sku")
 layout_mode = 0
 offset_left = 607.0
@@ -236,6 +257,7 @@ offset_right = 657.0
 offset_bottom = 449.0
 
 [node name="Button5" parent="." unique_id=841882180 instance=ExtResource("5_5wskg")]
+visible = false
 material = SubResource("ShaderMaterial_ydrtw")
 layout_mode = 0
 offset_left = 667.0
@@ -244,8 +266,84 @@ offset_right = 717.0
 offset_bottom = 451.0
 
 [node name="Button3" parent="." unique_id=916817854 instance=ExtResource("5_5wskg")]
+visible = false
 layout_mode = 0
 offset_left = 725.0
 offset_top = 401.0
 offset_right = 775.0
 offset_bottom = 451.0
+
+[node name="Button7" parent="." unique_id=1662377699 instance=ExtResource("5_5wskg")]
+visible = false
+layout_mode = 0
+offset_left = 464.0
+offset_top = 243.0
+offset_right = 804.0
+offset_bottom = 347.0
+
+[node name="YarnSpinnerCanvasLayer" parent="." unique_id=115407005 instance=ExtResource("6_j75lj")]
+
+[node name="LineText" parent="YarnSpinnerCanvasLayer/LinePresenter/PresenterControl" parent_id_path=PackedInt32Array(115407005, 2015198938) index="0" unique_id=969940325]
+modulate = Color(0, 0, 0, 1)
+offset_left = -211.0
+offset_top = -322.0
+offset_right = 516.0
+offset_bottom = -138.0
+
+[node name="ColorRect" parent="YarnSpinnerCanvasLayer/LinePresenter/PresenterControl/LineText" index="2" unique_id=1665772602]
+visible = false
+offset_left = -239.0
+offset_top = 12.0
+offset_right = -250.0
+offset_bottom = -146.0
+
+[node name="CharacterNameText" parent="YarnSpinnerCanvasLayer/LinePresenter/PresenterControl" parent_id_path=PackedInt32Array(115407005, 2015198938) index="1" unique_id=877891192]
+offset_left = -571.0
+offset_top = -325.0
+offset_right = 315.0
+offset_bottom = -272.0
+
+[node name="ColorRect" parent="YarnSpinnerCanvasLayer/LinePresenter/PresenterControl/CharacterNameText" index="2" unique_id=946445998]
+visible = false
+
+[node name="ContinueButton" parent="YarnSpinnerCanvasLayer/LinePresenter/PresenterControl" parent_id_path=PackedInt32Array(115407005, 2015198938) index="2" unique_id=1047471550]
+material = SubResource("ShaderMaterial_4hqef")
+offset_left = -116.0
+offset_top = -407.0
+offset_right = 230.0
+offset_bottom = -301.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ydrtw")
+text = ""
+
+[node name="Label" type="Label" parent="YarnSpinnerCanvasLayer/LinePresenter/PresenterControl/ContinueButton" index="0" unique_id=2004263019]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -116.0
+offset_top = -50.0
+offset_right = 116.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionsPresenter" parent="YarnSpinnerCanvasLayer" index="3" unique_id=10455497]
+visible = false
+
+[node name="PresenterControl" parent="YarnSpinnerCanvasLayer/OptionsPresenter" index="0" unique_id=2009033884]
+visible = false
+
+[node name="OnFinishManager" type="Node2D" parent="." unique_id=840797028 node_paths=PackedStringArray("dialogueRunner", "DialogueUI")]
+script = ExtResource("7_c2sku")
+dialogueRunner = NodePath("../YarnSpinnerCanvasLayer/DialogueRunner")
+DialogueUI = NodePath("..")
+onFinishAction = 1
+
+[editable path="YarnSpinnerCanvasLayer"]

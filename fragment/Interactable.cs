@@ -59,12 +59,15 @@ public partial class Interactable : Node3D
         _interactionPoint.Scale = new Vector3(1f, 1f, 1f); // Reset the scale of the interaction point
 
     }
+    [Signal] public delegate void PressedEventHandler();
+
     public void OnClicked()
     {
         if (_interactionPoint.Visible)
         {
             GD.Print("Clicked");
-            // Implement interaction logic here, e.g., open a door, pick up an item, etc.
+            EmitSignal(SignalName.Pressed);
+
         }
     }
 }

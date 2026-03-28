@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dm5nrhftsq317"]
 
 [ext_resource type="Script" uid="uid://vvu3s7862haj" path="res://Player.cs" id="1_xhfnw"]
+[ext_resource type="PackedScene" uid="uid://dp0dmeiytmyly" path="res://speech_ui.tscn" id="2_kpjcp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kpjcp"]
 
@@ -10,8 +11,10 @@
 
 [sub_resource type="PrismMesh" id="PrismMesh_xhfnw"]
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1211390003 node_paths=PackedStringArray("PlayerModel")]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1211390003 node_paths=PackedStringArray("_SpeechUI", "_dialogueRunner", "PlayerModel")]
 script = ExtResource("1_xhfnw")
+_SpeechUI = NodePath("SpeechUI")
+_dialogueRunner = NodePath("SpeechUI/YarnSpinnerCanvasLayer/DialogueRunner")
 PlayerModel = NodePath("MeshInstance3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1906269855]
@@ -31,3 +34,8 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067
 spring_length = 6.0
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1648761961]
+
+[node name="SpeechUI" parent="." unique_id=1800751665 groups=["Player"] instance=ExtResource("2_kpjcp")]
+
+[editable path="SpeechUI"]
+[editable path="SpeechUI/YarnSpinnerCanvasLayer"]

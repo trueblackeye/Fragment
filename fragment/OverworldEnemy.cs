@@ -21,7 +21,7 @@ public partial class OverworldEnemy : Area3D
         _blinkTimer.Timeout += Blink;
         AddChild(_cooldownTimer);
         AddChild(_blinkTimer);
-        BodyEntered += OnBodyEntered;
+        //BodyEntered += OnBodyEntered;
     }
     private void OnBodyEntered(Node3D body)
     {

@@ -1,9 +1,13 @@
 using Godot;
 using System;
 using System.ComponentModel;
-
+using YarnSpinnerGodot;
 public partial class Player : CharacterBody3D
 {
+    [Export] public Control _SpeechUI;
+    [Export] public DialogueRunner _dialogueRunner;
+    bool _isInDialogue = false;
+
     [Export]
     public float _MaxSpeed = 20.0f;
     [Export]
@@ -25,6 +29,25 @@ public partial class Player : CharacterBody3D
         if (PlayerModel == null)
         {
             GD.PrintErr("PlayerModel not assigned in the inspector!");
+        }
+        if (_SpeechUI == null)
+        {
+            GD.PrintErr("SpeechUI not assigned in the inspector!");
+        }
+        else
+        {
+            _SpeechUI.Visible = false;
+
+
+            if (_dialogueRunner == null)
+            {
+                GD.PrintErr("DialogueRunner not Assigned in the inspector!");
+            }
+            else
+            {
+                _dialogueRunner.onDialogueStart += () => _isInDialogue = true;
+                _dialogueRunner.onDialogueComplete += () => _isInDialogue = false;
+            }
         }
         if (_DebugEnabled)
         {
@@ -62,6 +85,8 @@ public partial class Player : CharacterBody3D
     }
     public override void _Process(double delta)
     {
+        if (_isInDialogue)
+            return; // Don't do any of this if we're in dialogue
         if (Input.IsActionPressed("click_screen") && !Input.IsActionJustPressed("click_screen"))
             return; // Don't do hover checks if we're clicking, to prevent interference with clicking on UI or interactables
         var camera = GetViewport().GetCamera3D();
@@ -227,5 +252,14 @@ public partial class Player : CharacterBody3D
 
         }
         return null;
+    }
+    public DialogueRunner GetDialogueRunner()
+    {
+        if (_dialogueRunner == null)
+        {
+            GD.PrintErr("Player's DialogueRunner reference is missing!");
+            return null;
+        }
+        return _dialogueRunner;
     }
 }

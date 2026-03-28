@@ -1,0 +1,14 @@
+[remap]
+
+importer="yarnscript"
+type="Resource"
+uid="uid://dngdahyep6gvr"
+path="res://.godot/imported/TestScript.yarn-b71b613dfd0388d2fb252a14971ed378.tres"
+
+[deps]
+
+source_file="res://Yarn/Dialogs/TestScript.yarn"
+dest_files=["res://.godot/imported/TestScript.yarn-b71b613dfd0388d2fb252a14971ed378.tres"]
+
+[params]
+

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dm5nrhftsq317" path="res://Player.tscn" id="2_nyb65"]
 [ext_resource type="PackedScene" uid="uid://c24sn7js60gnr" path="res://enemy.tscn" id="3_nyb65"]
 [ext_resource type="PackedScene" uid="uid://cis7wxheqvujd" path="res://interactable.tscn" id="4_824ie"]
+[ext_resource type="Script" uid="uid://chlj8h4t2umxv" path="res://Scripts/CharacterDialog.cs" id="5_omswd"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_824ie"]
 
@@ -13,6 +14,16 @@ uv1_scale = Vector3(50, 50, 50)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m4qw5"]
 size = Vector3(2, 0.499, 2)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_m4qw5"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87uyu"]
+resource_local_to_scene = true
+cull_mode = 2
+no_depth_test = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_m4qw5")
 
 [node name="Overworld" type="Node3D" unique_id=1762624594]
 
@@ -32,7 +43,7 @@ shape = SubResource("BoxShape3D_m4qw5")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="MeshInstance3D" unique_id=301856271]
 transform = Transform3D(0.66423947, 0.35946858, -0.6554146, 0, 0.8767855, 0.48088166, 0.74751985, -0.31942058, 0.58239555, 0, 0, 0)
 
-[node name="CharacterBody3D" parent="." unique_id=1211390003 instance=ExtResource("2_nyb65")]
+[node name="CharacterBody3D" parent="." unique_id=1211390003 groups=["Player"] instance=ExtResource("2_nyb65")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0078857, 0)
 _MaxSpeed = 10.0
 _MaxDistance = 3.0
@@ -41,5 +52,16 @@ _MinDistance = 1.0
 [node name="Enemy" parent="." unique_id=98468491 instance=ExtResource("3_nyb65")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
 
-[node name="Interactable" parent="." unique_id=922344029 instance=ExtResource("4_824ie")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.469624, 1.7847986, -6.5057726)
+[node name="Interactable" parent="Enemy" unique_id=922344029 instance=ExtResource("4_824ie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1208005, 0)
+
+[node name="MeshInstance3D" parent="Enemy/Interactable/Interaction Area" parent_id_path=PackedInt32Array(922344029, 755014194) index="1" unique_id=743248251]
+surface_material_override/0 = SubResource("StandardMaterial3D_87uyu")
+
+[node name="CharacterDialog" type="Node3D" parent="Enemy/Interactable" unique_id=1005087191]
+script = ExtResource("5_omswd")
+YarnStartNode = "Start"
+
+[connection signal="Pressed" from="Enemy/Interactable" to="Enemy/Interactable/CharacterDialog" method="StartDialogue"]
+
+[editable path="Enemy/Interactable"]
